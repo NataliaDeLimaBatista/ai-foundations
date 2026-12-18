@@ -1,3 +1,5 @@
+[English](books-and-papers.md) | [🇧🇷 Português (Brasil)](books-and-papers.pt-BR.md)
+
 # Books and Papers
 
 Resources for studying deep learning and the architectures behind language and image generation.
@@ -19,3 +21,6 @@ Resources for studying deep learning and the architectures behind language and i
 ## Suggested addition
 
 - [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) — Brown et al. (2020) study how a language model can use examples supplied in the prompt without updating its weights.
+
+
+[Study guide](README.md)

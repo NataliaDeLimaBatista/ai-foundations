@@ -1,20 +1,27 @@
+[English](README.md) | [🇧🇷 Português (Brasil)](README.pt-BR.md)
+
+![Natália · BR → Shanghai](signal.svg)
+
 # AI Foundations
 
-A reading and viewing list for studying deep learning, transformers, and generative models.
+Compute softmax weights and explain causal masking.
 
-## Start here
+Beginner · No installation. Use paper or a text editor. Optional check with Python 3.10+ and the standard library.
 
-Watch the transformer and attention videos first, then read the abstract and architecture overview in *Attention Is All You Need*. For a second track, pair the diffusion explainer with the original DDPM paper.
+**[Try the exercise and check the worked answer](exercise.md)**
 
-## What’s inside
+## Reading path
 
-- [Books and papers](books-and-papers.md) — Textbooks, foundational research, and a diffusion explainer
-- [Videos](videos.md) — A visual introduction to transformers, attention, and how language models may store facts
+Watch the first two videos, then locate the query, keys and values in section 3.2.1. For diffusion, pair the DDPM paper with the video and sketch both noise directions.
 
-## Add a reference
+- [Books and Papers](books-and-papers.md)
+- [Videos](videos.md)
 
-Add the title and a link to the original source in the relevant file. A sentence about what you learned or why it’s worth reading makes a new article or resource easier to revisit.
 
-<!--
-- [Title](https://example.com) — Why it’s worth reading.
--->
+## Contribute
+
+Open a pull request with both languages, the original source and a test case. Remove personal data from examples.
+
+[Next · fintech-course-ppts](https://github.com/NataliaDeLimaBatista/fintech-course-ppts/blob/main/README.md)
+
+[Notebook · Jupyter / Python 3](notebooks/attention.ipynb)
