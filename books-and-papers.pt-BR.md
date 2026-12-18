@@ -20,7 +20,7 @@ Escolha uma fonte e anote uma ideia que ajude a explicar o [exercício](exercise
 
 ## Sugestão de inclusão
 
-- [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) — Brown et al. (2020) study how a language model can use examples supplied in the prompt without updating its weights.
+- [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) — Brown et al. (2020) investigam como um modelo de linguagem usa exemplos no prompt sem atualizar seus pesos.
 
 
 [Guia de estudo](README.pt-BR.md)

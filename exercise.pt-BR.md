@@ -47,6 +47,3 @@ O programa usa apenas a biblioteca padrão. Experimente trocar o escore de “bo
 Em um transformer, cada valor pode ter várias dimensões. A operação acima combina cada dimensão com os mesmos pesos de uma cabeça de atenção. Veja a seção 3.2.1 de [*Attention Is All You Need*](books-and-papers.pt-BR.md#transformers) e a [explicação visual](videos.pt-BR.md).
 
 [Voltar ao guia](README.pt-BR.md)
-
-
-[Início](README.pt-BR.md)

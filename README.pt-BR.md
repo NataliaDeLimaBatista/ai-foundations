@@ -2,26 +2,40 @@
 
 ![Natália · BR → Shanghai](signal.svg)
 
-# Fundamentos de IA
+# Fundamentos de IA · Atenção causal
 
-Calcule os pesos da softmax e explique a máscara causal.
+**Se o modelo precisa completar “A bolsa ___”, como impedir que ele veja a resposta durante o treino?**
 
-Iniciante · Sem instalação. Use papel ou um editor de texto. Confira o cálculo ou a simulação com Python 3.10+ e a biblioteca padrão, se quiser.
+Sou Natália, mestranda em IA na Universidade Fudan. Nesta primeira aula, vamos investigar essa pergunta com três palavras, papel e lápis. Você só precisa saber calcular uma média ponderada.
 
-**[Faça o exercício e confira a solução comentada](exercise.pt-BR.md)**
+**[Comece pelo desafio de 10 minutos →](exercise.pt-BR.md)** · [Abrir no Colab](https://colab.research.google.com/github/NataliaDeLimaBatista/ai-foundations/blob/main/notebooks/attention.ipynb) · [Ver o notebook](notebooks/attention.ipynb)
 
-## Trilha de leitura
+## O que cada posição pode consultar?
 
-Veja os dois primeiros vídeos e localize consulta, chaves e valores na seção 3.2.1. Para estudar difusão, combine o artigo DDPM com o vídeo e desenhe os processos de adição e remoção de ruído.
+Durante o treino, a frase inteira pode estar disponível de uma vez. A máscara causal controla quais posições participam de cada cálculo. Leia uma linha por vez.
 
-- [Livros e artigos](books-and-papers.pt-BR.md)
-- [Vídeos](videos.pt-BR.md)
+| Posição que consulta ↓ | A | bolsa | caiu |
+|:---|:---:|:---:|:---:|
+| A | ✓ | — | — |
+| **bolsa** | ✓ | ✓ | — |
+| caiu | ✓ | ✓ | ✓ |
 
+Na segunda linha, a **consulta** de “bolsa” é comparada às **chaves** das posições permitidas. A *softmax* transforma os escores em pesos que somam 1. Esses pesos determinam como os **valores** são combinados.
 
-## Como contribuir
+## Roteiro de estudo
 
-Abra um pull request com as duas versões, a fonte original e um caso de teste. Retire dados pessoais dos exemplos.
+1. **Calcule.** No [exercício com solução comentada](exercise.pt-BR.md), compare a frase inteira com a segunda linha da tabela.
+2. **Experimente.** No [notebook bilíngue](notebooks/attention.ipynb), altere o valor de “caiu”. Antes de executar, preveja qual saída vai mudar.
+3. **Explique.** Por que zerar um peso depois da softmax sem recalcular os demais produz uma média incorreta?
 
-[A seguir · fintech-course-ppts](https://github.com/NataliaDeLimaBatista/fintech-course-ppts/blob/main/README.pt-BR.md)
+Para conferir no computador, execute `python3 examples/attention.py` na raiz do projeto. O [código](examples/attention.py) usa apenas a biblioteca padrão do Python 3. Cada linha imprime a saída completa e a causal, nessa ordem. Os números são didáticos e não vêm de um modelo treinado.
 
-[Notebook · Jupyter / Python 3](notebooks/attention.ipynb)
+## Para aprofundar
+
+Assista ao segundo [vídeo sobre atenção](videos.pt-BR.md) e procure Q, K e V na seção 3.2.1 de [Attention Is All You Need](books-and-papers.pt-BR.md#transformers). A seção 3.2.3 explica como o decodificador bloqueia posições futuras.
+
+[Livros e artigos](books-and-papers.pt-BR.md) · [Vídeos](videos.pt-BR.md)
+
+## Contribua
+
+Em qual etapa você teve dúvida? Abra uma [issue](https://github.com/NataliaDeLimaBatista/ai-foundations/issues) com a conta que tentou, sem dados pessoais. Para sugerir uma atividade, envie as duas versões, a fonte e um teste.

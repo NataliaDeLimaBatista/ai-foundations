@@ -2,26 +2,40 @@
 
 ![Natália · BR → Shanghai](signal.svg)
 
-# AI Foundations
+# AI Foundations · Causal attention
 
-Compute softmax weights and explain causal masking.
+**When a model learns to complete “A bolsa ___” (“The stock market ___”), how do we keep it from seeing the answer during training?**
 
-Beginner · No installation. Use paper or a text editor. Optional check with Python 3.10+ and the standard library.
+I'm Natália, an AI master's student at Fudan University. In this first lesson we'll explore that question with three Portuguese words, pencil and paper. All you need is a weighted average.
 
-**[Try the exercise and check the worked answer](exercise.md)**
+**[Start the 10-minute challenge →](exercise.md)** · [Open in Colab](https://colab.research.google.com/github/NataliaDeLimaBatista/ai-foundations/blob/main/notebooks/attention.ipynb) · [Preview the notebook](notebooks/attention.ipynb)
 
-## Reading path
+## Which positions can each token use?
 
-Watch the first two videos, then locate the query, keys and values in section 3.2.1. For diffusion, pair the DDPM paper with the video and sketch both noise directions.
+Training can process the whole sentence “A bolsa caiu” (“The stock market fell”) at once. A causal mask controls which positions participate in each calculation. Read one row at a time.
 
-- [Books and Papers](books-and-papers.md)
-- [Videos](videos.md)
+| Query position ↓ | A | bolsa | caiu |
+|:---|:---:|:---:|:---:|
+| A | ✓ | — | — |
+| **bolsa** | ✓ | ✓ | — |
+| caiu | ✓ | ✓ | ✓ |
 
+In row two, the **query** at “bolsa” is compared with the **keys** at allowed positions. Softmax converts the scores into weights that sum to 1. These weights determine how the **values** are combined.
+
+## Study path
+
+1. **Calculate.** In the [worked exercise](exercise.md), compare the full sentence with row two.
+2. **Experiment.** In the [bilingual notebook](notebooks/attention.ipynb), change the value of “caiu”. Predict which output will change before running the code.
+3. **Explain.** Why does zeroing a weight after softmax without renormalizing give the wrong average?
+
+To check locally, run `python3 examples/attention.py` from the repository root. The [script](examples/attention.py) uses only the Python 3 standard library. Each row prints full attention followed by causal attention. The numbers are illustrative and do not come from a trained model.
+
+## Go deeper
+
+Watch the second [attention video](videos.md), then find Q, K and V in section 3.2.1 of [Attention Is All You Need](books-and-papers.md#transformers). Section 3.2.3 explains how the decoder blocks future positions.
+
+[Books and papers](books-and-papers.md) · [Videos](videos.md)
 
 ## Contribute
 
-Open a pull request with both languages, the original source and a test case. Remove personal data from examples.
-
-[Next · fintech-course-ppts](https://github.com/NataliaDeLimaBatista/fintech-course-ppts/blob/main/README.md)
-
-[Notebook · Jupyter / Python 3](notebooks/attention.ipynb)
+Where did you get stuck? [Open an issue](https://github.com/NataliaDeLimaBatista/ai-foundations/issues) with your calculation, leaving out personal information. For new activities, include both languages, the source and a test.
